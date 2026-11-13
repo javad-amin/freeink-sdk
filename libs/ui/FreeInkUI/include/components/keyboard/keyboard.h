@@ -41,6 +41,10 @@ enum class KeyboardLayoutId : uint8_t {
   // Arabic: same shape as Hebrew -- no case, one layer, no shift, RTL left to
   // the renderer. Standard 101 arrangement; alef madda long-presses off أ.
   ArabicAr,
+  // Swedish: QWERTY with å, ä, ö.
+  SwedishSv,
+  // Persian (Farsi): standard Persian layout, caseless RTL.
+  PersianFa,
 };
 
 struct KeyboardKey {

@@ -45,6 +45,10 @@ enum class KeyboardLayoutId : uint8_t {
   // layers like Cyrillic. Vowels long-press to their tonos form, and ι/υ have
   // their own dialytika keys, so every monotonic letter is reachable.
   GreekEl,
+  // Swedish: QWERTY with å, ä, ö.
+  SwedishSv,
+  // Persian (Farsi): standard Persian layout, caseless RTL.
+  PersianFa,
 };
 
 struct KeyboardKey {

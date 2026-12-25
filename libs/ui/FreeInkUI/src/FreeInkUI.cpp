@@ -695,6 +695,64 @@ static const KeyboardRow AR_NUM_ROWS[] = {{NUM_ROW, 10, 0, true},
                                           {AR_ROW3, 12, 0},
                                           {AR_ROW4, 5, 0}};
 
+
+
+// Swedish QWERTY with å, ä, ö.
+static const KeyboardKey SV_ROW1[] = {K("q", "q", 'q'), K("w", "w", 'w'), K("e", "e", 'e'), K("r", "r", 'r'),
+                                      K("t", "t", 't'), K("y", "y", 'y'), K("u", "u", 'u'), K("i", "i", 'i'),
+                                      K("o", "o", 'o'), K("p", "p", 'p'), K("å", "å", 0xE5)};
+static const KeyboardKey SV_ROW2[] = {K("a", "a", 'a'), K("s", "s", 's'), K("d", "d", 'd'), K("f", "f", 'f'),
+                                      K("g", "g", 'g'), K("h", "h", 'h'), K("j", "j", 'j'), K("k", "k", 'k'),
+                                      K("l", "l", 'l'), K("ö", "ö", 1103), K("ä", "ä", 1104)};
+static const KeyboardKey SV_ROW3[] = {K15(nullptr, KeyKind::Shift, QWERTY_KEY_SHIFT), K("z", "z", 'z'),
+                                      K("x", "x", 'x'), K("c", "c", 'c'), K("v", "v", 'v'), K("b", "b", 'b'),
+                                      K("n", "n", 'n'), K("m", "m", 'm'),
+                                      K15("Del", KeyKind::Delete, QWERTY_KEY_BACKSPACE)};
+static const KeyboardKey SV_SHIFT_ROW1[] = {K("Q", "Q", 'Q'), K("W", "W", 'W'), K("E", "E", 'E'), K("R", "R", 'R'),
+                                            K("T", "T", 'T'), K("Y", "Y", 'Y'), K("U", "U", 'U'), K("I", "I", 'I'),
+                                            K("O", "O", 'O'), K("P", "P", 'P'), K("Å", "Å", 0xC5)};
+static const KeyboardKey SV_SHIFT_ROW2[] = {K("A", "A", 'A'), K("S", "S", 'S'), K("D", "D", 'D'), K("F", "F", 'F'),
+                                            K("G", "G", 'G'), K("H", "H", 'H'), K("J", "J", 'J'), K("K", "K", 'K'),
+                                            K("L", "L", 'L'), K("Ö", "Ö", 1153), K("Ä", "Ä", 1154)};
+static const KeyboardKey SV_SHIFT_ROW3[] = {K15(nullptr, KeyKind::Shift, QWERTY_KEY_SHIFT), K("Z", "Z", 'Z'),
+                                            K("X", "X", 'X'), K("C", "C", 'C'), K("V", "V", 'V'), K("B", "B", 'B'),
+                                            K("N", "N", 'N'), K("M", "M", 'M'),
+                                            K15("Del", KeyKind::Delete, QWERTY_KEY_BACKSPACE)};
+
+// Persian (Farsi), standard layout. Caseless RTL; third row includes shift/delete like Latin rows
+// to fit 9 letters comfortably.
+static const KeyboardKey FA_ROW1[] = {K("ض", "ض", 0x636), K("ص", "ص", 0x635), K("ث", "ث", 0x62B),
+                                      K("ق", "ق", 0x642), K("ف", "ف", 0x641), K("غ", "غ", 0x63A),
+                                      K("ع", "ع", 0x639), K("ه", "ه", 0x647), K("خ", "خ", 0x62E),
+                                      K("ح", "ح", 0x62D), K("ج", "ج", 0x62C), K("چ", "چ", 0x686)};
+static const KeyboardKey FA_ROW2[] = {K("ش", "ش", 0x634), K("س", "س", 0x633), K("ی", "ی", 0x6CC),
+                                      K("ب", "ب", 0x628), K("ل", "ل", 0x644), K("ا", "ا", 0x627),
+                                      K("ت", "ت", 0x62A), K("ن", "ن", 0x646), K("م", "م", 0x645),
+                                      K("ک", "ک", 0x6A9), K("گ", "گ", 0x6AF)};
+static const KeyboardKey FA_ROW3[] = {K("ظ", "ظ", 0x638), K("ط", "ط", 0x637), K("ز", "ز", 0x632),
+                                      K("ژ", "ژ", 0x698), K("ر", "ر", 0x631), K("ذ", "ذ", 0x630),
+                                      K("د", "د", 0x62F), K("پ", "پ", 0x67E), K("و", "و", 0x648),
+                                      K15("Del", KeyKind::Delete, QWERTY_KEY_BACKSPACE)};
+
+
+
+static const KeyboardRow SV_ROWS[] = {{SV_ROW1, 11, 0}, {SV_ROW2, 11, 0}, {SV_ROW3, 9, 0}, {EN_ROW4, 3, 0}};
+static const KeyboardRow SV_SHIFT_ROWS[] = {{SV_SHIFT_ROW1, 11, 0}, {SV_SHIFT_ROW2, 11, 0}, {SV_SHIFT_ROW3, 9, 0}, {EN_ROW4, 3, 0}};
+static const KeyboardRow SV_NUM_ROWS[] = {{NUM_ROW, 10, 0, true}, {SV_ROW1, 11, 0}, {SV_ROW2, 11, 0}, {SV_ROW3, 9, 0}, {EN_ROW4, 3, 0}};
+static const KeyboardRow SV_SHIFT_NUM_ROWS[] = {{NUM_SHIFT_ROW, 10, 0, true}, {SV_SHIFT_ROW1, 11, 0}, {SV_SHIFT_ROW2, 11, 0}, {SV_SHIFT_ROW3, 9, 0}, {EN_ROW4, 3, 0}};
+static const KeyboardRow SV_LANG_ROWS[] = {{SV_ROW1, 11, 0}, {SV_ROW2, 11, 0}, {SV_ROW3, 9, 0}, {LANG_ROW4, 4, 0}};
+static const KeyboardRow SV_SHIFT_LANG_ROWS[] = {{SV_SHIFT_ROW1, 11, 0}, {SV_SHIFT_ROW2, 11, 0}, {SV_SHIFT_ROW3, 9, 0}, {LANG_ROW4, 4, 0}};
+static const KeyboardRow SV_LANG_NUM_ROWS[] = {{NUM_ROW, 10, 0, true}, {SV_ROW1, 11, 0}, {SV_ROW2, 11, 0}, {SV_ROW3, 9, 0}, {LANG_ROW4, 4, 0}};
+static const KeyboardRow SV_SHIFT_LANG_NUM_ROWS[] = {{NUM_SHIFT_ROW, 10, 0, true}, {SV_SHIFT_ROW1, 11, 0}, {SV_SHIFT_ROW2, 11, 0}, {SV_SHIFT_ROW3, 9, 0}, {LANG_ROW4, 4, 0}};
+
+static const KeyboardKey FA_NUM_ROW[] = {KA("۱", "۱", 0x06F1, "!"), KA("۲", "۲", 0x06F2, "@"), KA("۳", "۳", 0x06F3, "#"),
+                                         KA("۴", "۴", 0x06F4, "$"), KA("۵", "۵", 0x06F5, "%"), KA("۶", "۶", 0x06F6, "^"),
+                                         KA("۷", "۷", 0x06F7, "&"), KA("۸", "۸", 0x06F8, "*"), KA("۹", "۹", 0x06F9, "("),
+                                         KA("۰", "۰", 0x06F0, ")")};
+static const KeyboardRow FA_ROWS[] = {{FA_ROW1, 12, 0}, {FA_ROW2, 11, 0}, {FA_ROW3, 10, 0}, {LANG_ROW4, 4, 0}};
+static const KeyboardRow FA_NUM_ROWS[] = {{FA_NUM_ROW, 10, 0, true}, {FA_ROW1, 12, 0}, {FA_ROW2, 11, 0}, {FA_ROW3, 10, 0}, {LANG_ROW4, 4, 0}};
+
+
 static const KeyboardRow FR_LANG_ROWS[] = {{FR_ROW1, 10, 0}, {FR_ROW2, 10, 0}, {FR_ROW3, 9, 0}, {LANG_ROW4, 4, 0}};
 static const KeyboardRow FR_LANG_NUM_ROWS[] = {{NUM_ROW, 10, 0}, {FR_ROW1, 10, 0}, {FR_ROW2, 10, 0}, {FR_ROW3, 9, 0}, {LANG_ROW4, 4, 0}};
 static const KeyboardRow DE_LANG_ROWS[] = {{DE_ROW1, 11, 0}, {DE_ROW2, 11, 0}, {DE_ROW3, 10, 0}, {LANG_ROW4, 4, 0}};
@@ -815,6 +873,18 @@ static const KeyboardLayout EN_LANG_LAYOUT{EN_LANG_ROWS, 4};
 static const KeyboardLayout EN_SHIFT_LANG_LAYOUT{EN_SHIFT_LANG_ROWS, 4};
 static const KeyboardLayout EN_LANG_NUM_LAYOUT{EN_LANG_NUM_ROWS, 5};
 static const KeyboardLayout EN_SHIFT_LANG_NUM_LAYOUT{EN_SHIFT_LANG_NUM_ROWS, 5};
+static const KeyboardLayout SV_LAYOUT{SV_ROWS, 4};
+static const KeyboardLayout SV_SHIFT_LAYOUT{SV_SHIFT_ROWS, 4};
+static const KeyboardLayout SV_NUM_LAYOUT{SV_NUM_ROWS, 5};
+static const KeyboardLayout SV_SHIFT_NUM_LAYOUT{SV_SHIFT_NUM_ROWS, 5};
+static const KeyboardLayout SV_LANG_LAYOUT{SV_LANG_ROWS, 4};
+static const KeyboardLayout SV_SHIFT_LANG_LAYOUT{SV_SHIFT_LANG_ROWS, 4};
+static const KeyboardLayout SV_LANG_NUM_LAYOUT{SV_LANG_NUM_ROWS, 5};
+static const KeyboardLayout SV_SHIFT_LANG_NUM_LAYOUT{SV_SHIFT_LANG_NUM_ROWS, 5};
+
+static const KeyboardLayout FA_LAYOUT{FA_ROWS, 4};
+static const KeyboardLayout FA_NUM_LAYOUT{FA_NUM_ROWS, 5};
+
 
 
 // ---- Compact layouts, for buildKeyboardLayout() -----------------------------
@@ -893,13 +963,23 @@ constexpr CompactLayout COMPACT_LAYOUTS[] = {
     {{"ς εέ ρ τ υύ θ ιί οό π ϊΐ", "αά σ δ φ γ ηή ξ κ λ ϋΰ", "ζ χ ψ ωώ β ν μ"},
      {"; ΕΈ Ρ Τ ΥΎ Θ ΙΊ ΟΌ Π Ϊ", "ΑΆ Σ Δ Φ Γ ΗΉ Ξ Κ Λ Ϋ", "Ζ Χ Ψ ΩΏ Β Ν Μ"},
      COMPACT_ALWAYS_LANG},
+    // SwedishSv (QWERTY + å/ä/ö)
+    {{"q w e r t y u i o p å", "a s d f g h j k l ö ä", "z x c v b n m"},
+     {"Q W E R T Y U I O P Å", "A S D F G H J K L Ö Ä", "Z X C V B N M"},
+     COMPACT_WIDE_DIGITS},
+    // PersianFa (standard Persian, caseless RTL)
+    {{"ض ص ث ق ف غ ع ه خ ح ج چ", "ش س ی ب ل ا ت ن م ک گ", "ظ ط ز ژ ر ذ د پ و"},
+     {nullptr, nullptr, nullptr},
+     COMPACT_ALWAYS_LANG | COMPACT_CASELESS | COMPACT_WIDE_DIGITS},
 };
 static_assert(sizeof(COMPACT_LAYOUTS) / sizeof(COMPACT_LAYOUTS[0]) ==
-                  static_cast<size_t>(KeyboardLayoutId::GreekEl) + 1,
+                  static_cast<size_t>(KeyboardLayoutId::PersianFa) + 1,
               "one compact layout per KeyboardLayoutId, in enum order");
 
 constexpr const char* COMPACT_DIGITS = "1! 2@ 3# 4$ 5% 6^ 7& 8* 9( 0)";
 constexpr const char* COMPACT_DIGITS_SHIFTED = "!1 @2 #3 $4 %5 ^6 &7 *8 (9 )0";
+// Persian number row: Persian digits long-press to the same ASCII symbols.
+constexpr const char* COMPACT_FA_DIGITS = "۱! ۲@ ۳# ۴$ ۵% ۶^ ۷& ۸* ۹( ۰)";
 
 // Symbol pages one and two. Their third row closes with Delete.
 constexpr const char* COMPACT_SYMBOLS[2][3] = {
@@ -943,6 +1023,12 @@ uint32_t utf8Decode(const char* s, uint8_t len) {
   uint32_t cp = lead & (0x7F >> len);
   for (uint8_t i = 1; i < len; ++i) cp = (cp << 6) | (static_cast<unsigned char>(s[i]) & 0x3F);
   return cp;
+}
+
+// Non-Latin layouts always carry the language key, even with a single layout
+// enabled. Swedish is Latin despite its enum value following Arabic.
+constexpr bool layoutAlwaysShowsLangKey(const KeyboardLayoutId id) {
+  return id >= KeyboardLayoutId::CyrillicRu && id != KeyboardLayoutId::SwedishSv;
 }
 
 // Expands compact rows into a KeyboardLayoutBuffer. Anything that would
@@ -1023,7 +1109,7 @@ const KeyboardLayout& builtinKeyboardLayout(KeyboardLayoutId id, bool shifted, b
   // The symbols pages already carry digits, so numberRow only affects the
   // letter layers.
   if (symbols) {
-    const bool showLang = langKey || id >= KeyboardLayoutId::CyrillicRu;
+    const bool showLang = langKey || layoutAlwaysShowsLangKey(id);
     if (showLang) return shifted ? SYMBOL2_LANG_LAYOUT : SYMBOL_LANG_LAYOUT;
     return shifted ? SYMBOL2_LAYOUT : SYMBOL_LAYOUT;
   }
@@ -1052,6 +1138,8 @@ const KeyboardLayout& builtinKeyboardLayout(KeyboardLayoutId id, bool shifted, b
     if (shifted) return numberRow ? EL_SHIFT_NUM_LAYOUT : EL_SHIFT_LAYOUT;
     return numberRow ? EL_NUM_LAYOUT : EL_LAYOUT;
   }
+  // Persian is caseless RTL (no shift layer).
+  if (id == KeyboardLayoutId::PersianFa) return numberRow ? FA_NUM_LAYOUT : FA_LAYOUT;
   if (id == KeyboardLayoutId::QwertyEn && langKey) {
     if (shifted) return numberRow ? EN_SHIFT_LANG_NUM_LAYOUT : EN_SHIFT_LANG_LAYOUT;
     return numberRow ? EN_LANG_NUM_LAYOUT : EN_LANG_LAYOUT;
@@ -1073,6 +1161,11 @@ const KeyboardLayout& builtinKeyboardLayout(KeyboardLayoutId id, bool shifted, b
       if (shifted) return numberRow ? ES_SHIFT_NUM_LAYOUT : ES_SHIFT_LAYOUT;
       if (langKey) return numberRow ? ES_LANG_NUM_LAYOUT : ES_LANG_LAYOUT;
       return numberRow ? ES_NUM_LAYOUT : ES_LAYOUT;
+    case KeyboardLayoutId::SwedishSv:
+      if (shifted && langKey) return numberRow ? SV_SHIFT_LANG_NUM_LAYOUT : SV_SHIFT_LANG_LAYOUT;
+      if (shifted) return numberRow ? SV_SHIFT_NUM_LAYOUT : SV_SHIFT_LAYOUT;
+      if (langKey) return numberRow ? SV_LANG_NUM_LAYOUT : SV_LANG_LAYOUT;
+      return numberRow ? SV_NUM_LAYOUT : SV_LAYOUT;
     case KeyboardLayoutId::QwertyEn:
     default:
       return numberRow ? EN_NUM_LAYOUT : EN_LAYOUT;
@@ -1084,9 +1177,9 @@ const KeyboardLayout& buildKeyboardLayout(KeyboardLayoutBuffer& buffer, Keyboard
   CompactBuilder layout(buffer);
   if (symbols) {
     // As builtinKeyboardLayout(): `shifted` picks page two, the pages carry
-    // their own digits so numberRow does not apply, and every id from
-    // CyrillicRu up -- an unknown one included -- keeps the globe key.
-    const bool showLang = langKey || id >= KeyboardLayoutId::CyrillicRu;
+    // their own digits so numberRow does not apply, and non-Latin ids -- an
+    // unknown one past the table included -- keep the globe key.
+    const bool showLang = langKey || layoutAlwaysShowsLangKey(id);
     const char* const* page = COMPACT_SYMBOLS[shifted ? 1 : 0];
     layout.row(page[0], false, false, false);
     layout.row(page[1], false, false, false);
@@ -1115,7 +1208,13 @@ const KeyboardLayout& buildKeyboardLayout(KeyboardLayoutBuffer& buffer, Keyboard
   const char* const* rows = upper ? compact.shiftRows : compact.rows;
 
   if (numberRow) {
-    layout.row(upper ? COMPACT_DIGITS_SHIFTED : COMPACT_DIGITS, false, false, compact.flags & COMPACT_WIDE_DIGITS);
+    const char* digits = COMPACT_DIGITS;
+    if (id == KeyboardLayoutId::PersianFa) {
+      digits = COMPACT_FA_DIGITS;
+    } else if (upper) {
+      digits = COMPACT_DIGITS_SHIFTED;
+    }
+    layout.row(digits, false, false, compact.flags & COMPACT_WIDE_DIGITS);
   }
   layout.row(rows[0], false, false, false);
   layout.row(rows[1], false, false, false);

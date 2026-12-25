@@ -3717,7 +3717,7 @@ void testCompactLayoutsMatchBuiltin() {
   };
   KeyboardLayoutBuffer buffer;
   size_t keysCompared = 0;
-  for (uint8_t raw = 0; raw <= static_cast<uint8_t>(KeyboardLayoutId::ArabicAr) + 1; ++raw) {
+  for (uint8_t raw = 0; raw <= static_cast<uint8_t>(KeyboardLayoutId::PersianFa) + 1; ++raw) {
     const auto id = static_cast<KeyboardLayoutId>(raw);
     for (uint8_t flags = 0; flags < 16; ++flags) {
       const bool shifted = flags & 1, symbols = flags & 2, numbers = flags & 4, lang = flags & 8;
@@ -3878,7 +3878,7 @@ void testWideScriptNumberRowWidth() {
   InputSnapshot input;
   for (const KeyboardLayoutId id : {KeyboardLayoutId::CyrillicRu, KeyboardLayoutId::CyrillicUk,
                                     KeyboardLayoutId::CyrillicBe, KeyboardLayoutId::CyrillicKk,
-                                    KeyboardLayoutId::ArabicAr}) {
+                                    KeyboardLayoutId::ArabicAr, KeyboardLayoutId::PersianFa}) {
     FakeDrawTarget draw;
     InteractionBuffer<64> interactions;
     Frame<64> frame(draw, device, input, interactions);
@@ -3983,13 +3983,15 @@ void testSymbolKeyboardPages() {
 }
 
 void testKeyboardLayoutVariants() {
-  for (int id = 0; id <= static_cast<int>(KeyboardLayoutId::ArabicAr); ++id) {
+  for (int id = 0; id <= static_cast<int>(KeyboardLayoutId::PersianFa); ++id) {
     for (int flags = 0; flags < 16; ++flags) {
       const auto layoutId = static_cast<KeyboardLayoutId>(id);
       const bool shifted = flags & 1, symbols = flags & 2, numbers = flags & 4, lang = flags & 8;
       const KeyboardLayout& layout = builtinKeyboardLayout(layoutId, shifted, symbols, numbers, lang);
-      const bool hasCase = id < static_cast<int>(KeyboardLayoutId::HebrewIl);
-      const bool hasLang = lang || id >= static_cast<int>(KeyboardLayoutId::CyrillicRu);
+      const bool hasCase =
+          id < static_cast<int>(KeyboardLayoutId::HebrewIl) || id == static_cast<int>(KeyboardLayoutId::SwedishSv);
+      const bool hasLang = lang || (id >= static_cast<int>(KeyboardLayoutId::CyrillicRu) &&
+                                    id != static_cast<int>(KeyboardLayoutId::SwedishSv));
       CHECK_EQ(layout.rowCount, numbers && !symbols ? 5 : 4);
       CHECK_EQ(keyboardActivationFor(layout, QWERTY_KEY_BACKSPACE).kind, KeyboardActivationKind::Delete);
       CHECK_EQ(keyboardActivationFor(layout, QWERTY_KEY_ENTER).kind, KeyboardActivationKind::Submit);
@@ -4634,7 +4636,7 @@ void testResponsiveKeyboardSizing() {
   CHECK_EQ(keyboardPreferredHeight(480, 5), 312);
   CHECK_EQ(keyboardPreferredHeight(800, 5), 312);
   CHECK_EQ(keyboardPreferredHeight(480, 5, Insets{4, 4, 4, 4}, 6, 28, 10), 287);
-  for (int id = 0; id <= static_cast<int>(KeyboardLayoutId::ArabicAr); ++id) {
+  for (int id = 0; id <= static_cast<int>(KeyboardLayoutId::PersianFa); ++id) {
     for (int flags = 0; flags < 8; ++flags) {
       FakeDrawTarget draw;
       DeviceContext device = makeDevice(480, 800);
